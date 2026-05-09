@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D-тур</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; color: #e6edf3;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      #app, #placeholder { position: fixed; inset: 0; }
+      #placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 24px; gap: 8px; }
+      #placeholder h1 { margin: 0; font-size: 22px; }
+      #placeholder p { margin: 0; color: #8b96a5; max-width: 520px; line-height: 1.5; }
+      #placeholder code { background: #161b22; border: 1px solid #2a313c; padding: 2px 6px; border-radius: 6px;
+        font-size: 13px; }
+      .badge { position: fixed; bottom: 12px; left: 12px; background: rgba(0,0,0,0.6);
+        border: 1px solid #2a313c; border-radius: 8px; padding: 6px 10px; font-size: 12px;
+        color: #c8d3e0; backdrop-filter: blur(6px); z-index: 10; }
+      .demo-cube { width: 160px; height: 160px; border: 2px dashed #4f8cff; border-radius: 12px;
+        display: flex; align-items: center; justify-content: center; font-size: 14px; color: #4f8cff;
+        animation: spin 6s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="placeholder" hidden>
+      <div class="demo-cube">DEMO</div>
+      <h1>3D-тур (демо-режим)</h1>
+      <p>
+        Сцена ещё не сгенерирована: текущий провайдер — <code id="prov">stub</code>.
+        Запустите бэкенд с реальным API (см. <code>tour3d/.env.sample</code>),
+        либо укажите готовый <code>STUB_DEMO_SPLAT_URL</code>, чтобы здесь отрисовался Gaussian Splat.
+      </p>
+    </div>
+    <div class="badge" id="badge" hidden></div>
+
+    <script type="module" src="/viewer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D-тур из фото — MVP</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <h1>3D-тур из фото или видео</h1>
+        <p class="hero__sub">
+          Прикрепите фото или видео комнаты. На выходе — ссылка на 3D-сцену,
+          которую можно вставить в объявление на ЦИАН или Авито.
+        </p>
+      </header>
+
+      <section class="card">
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <input
+            id="file-input"
+            type="file"
+            multiple
+            accept="image/*,video/*"
+            hidden
+          />
+          <div class="dropzone__inner">
+            <div class="dropzone__icon" aria-hidden="true">+</div>
+            <div class="dropzone__title">Выбрать фото или видео</div>
+            <div class="dropzone__hint">
+              Можно перетащить сюда, или нажмите чтобы выбрать.
+              Поддерживаются JPEG/PNG/HEIC и MP4/MOV.
+            </div>
+          </div>
+        </div>
+
+        <ul id="files" class="files" aria-live="polite"></ul>
+
+        <div class="actions">
+          <button id="send-btn" class="btn btn--primary" type="button" disabled hidden>
+            Отправить на обработку
+          </button>
+          <button id="reset-btn" class="btn btn--ghost" type="button" hidden>
+            Очистить
+          </button>
+        </div>
+      </section>
+
+      <section id="job-card" class="card card--job" hidden>
+        <h2 class="job__title" id="job-title">Обработка</h2>
+        <div class="progress">
+          <div class="progress__bar" id="job-bar"></div>
+        </div>
+        <p class="job__msg" id="job-msg">Ставим задачу в очередь…</p>
+
+        <div id="job-result" class="job__result" hidden>
+          <p class="job__done">Готово! Ссылка на 3D-тур:</p>
+          <div class="result-row">
+            <input id="tour-url" class="tour-url" type="text" readonly />
+            <button id="copy-btn" type="button" class="btn btn--secondary">Копировать</button>
+          </div>
+          <a id="tour-link" class="btn btn--primary btn--block" href="#" target="_blank" rel="noopener">
+            Открыть 3D-тур
+          </a>
+          <p class="hint">
+            Эту ссылку можно вставить в объявление на ЦИАН в раздел «Фотографии и планировка»
+            или прислать клиенту в любом мессенджере.
+          </p>
+        </div>
+
+        <p id="job-error" class="job__error" hidden></p>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
